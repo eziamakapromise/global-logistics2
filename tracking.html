@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shipment Tracking | Global Logistics</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="js/shipments.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container nav-container">
+
+<a href="index.html" class="brand-logo">
+    <img src="images/global-logo.png" alt="Global Logistics">
+</a>
+
+            <nav class="navigation">
+                <a href="index.html">Home</a>
+                <a href="index.html" class="active">Track Shipment</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="premium-tracking">
+
+        <div class="container">
+
+            <!-- PAGE HEADING -->
+            <div class="premium-heading">
+                <h1>Shipment Tracking</h1>
+                <p>
+                    Tracking details for:
+                    <strong id="trackingNumber">Loading...</strong>
+                </p>
+            </div>
+
+
+            <!-- ERROR -->
+            <div class="tracking-error" id="trackingError" hidden>
+                <h2>Shipment Not Found</h2>
+                <p>
+                    We couldn't find a shipment with this tracking number.
+                    Please check the number and try again.
+                </p>
+                <a href="index.html" class="back-button">
+                    Track Another Shipment
+                </a>
+            </div>
+
+
+            <!-- RESULTS -->
+            <div id="shipmentResults" hidden>
+
+                <!-- STATUS BANNER -->
+                <section class="premium-status-banner">
+
+                    <div class="premium-status-left">
+
+                        <div class="premium-package-icon">□</div>
+
+                        <div>
+                            <span>Current Status</span>
+                            <h2 id="currentStatus">In Transit</h2>
+                            <p id="statusMessage"></p>
+                        </div>
+
+                    </div>
+
+                    <div class="estimated-delivery">
+
+                        <div class="delivery-icon">▣</div>
+
+                        <div>
+                            <small>Estimated Delivery</small>
+                            <strong id="estimatedDeliveryBanner"></strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROGRESS TRACKER -->
+                <section class="progress-section">
+
+                    <div class="progress-track" id="progressTrack">
+
+                        <div class="progress-line">
+                            <div class="progress-line-fill" id="progressLineFill"></div>
+                        </div>
+
+                        <div class="progress-step" data-step="0">
+                            <div class="progress-circle">✓</div>
+                            <strong>Registered</strong>
+                            <small id="stepDate0"></small>
+                        </div>
+
+                        <div class="progress-step" data-step="1">
+                            <div class="progress-circle">✓</div>
+                            <strong>Picked Up</strong>
+                            <small id="stepDate1"></small>
+                        </div>
+
+                        <div class="progress-step" data-step="2">
+                            <div class="progress-circle">✈</div>
+                            <strong>In Transit</strong>
+                            <small id="stepDate2"></small>
+                        </div>
+
+                        <div class="progress-step" data-step="3">
+                            <div class="progress-circle">⚓</div>
+                            <strong>Arrived</strong>
+                            <small id="stepDate3"></small>
+                        </div>
+
+                        <div class="progress-step" data-step="4">
+                            <div class="progress-circle">🚚</div>
+                            <strong>Out for Delivery</strong>
+                            <small id="stepDate4"></small>
+                        </div>
+
+                        <div class="progress-step" data-step="5">
+                            <div class="progress-circle">□</div>
+                            <strong>Delivered</strong>
+                            <small id="stepDate5"></small>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DETAILS AND ACTIVITY -->
+                <div class="tracking-columns">
+
+                    <!-- SHIPMENT DETAILS -->
+                    <section class="premium-card details-card">
+
+                        <h2>
+                            <span class="section-icon">◇</span>
+                            Shipment Details
+                        </h2>
+
+                        <div class="detail-row">
+                            <span>▤</span>
+                            <label>Tracking ID</label>
+                            <strong id="infoTrackingID"></strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>ⓘ</span>
+                            <label>Shipment Status</label>
+                            <strong id="infoStatus" class="detail-status"></strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>♙</span>
+                            <label>Sender</label>
+                            <strong id="senderName"></strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>♧</span>
+                            <label>Receiver</label>
+                            <strong id="receiverName"></strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>⌖</span>
+                            <label>Origin</label>
+                            <strong id="origin"></strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>⌖</span>
+                            <label>Destination</label>
+                            <strong id="destination"></strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>▱</span>
+                            <label>Shipment Type</label>
+                            <strong id="shipmentType"></strong>
+                        </div>
+
+                    </section>
+
+
+                    <!-- SHIPMENT ACTIVITY -->
+                    <section class="premium-card activity-card">
+
+                        <h2>
+                            <span class="section-icon">▤</span>
+                            Shipment Activity
+                        </h2>
+
+                        <div class="premium-timeline" id="activityTimeline"></div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo footer-logo">
+                    <span class="logo-icon">G</span>
+                    <span>Global<span class="logo-light">Logistics</span></span>
+                </a>
+
+                <p>Reliable logistics and shipping solutions worldwide.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="index.html">Track Shipment</a>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>✉ support@globallogistics.com</p>
+                <p>☎ +1 (555) 123-4567</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 Global Logistics. All rights reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>

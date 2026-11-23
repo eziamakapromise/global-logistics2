@@ -1,0 +1,51 @@
+/*
+GLOBAL LOGISTICS - SHIPMENT RECORDS
+Generated from the Admin Dashboard.
+*/
+
+const shipments = {
+    "GLX-2026-83921": {
+        "trackingID": "GLX-2026-83921",
+        "sender": "John Smith",
+        "receiver": "Michael Brown",
+        "origin": "Lagos, Nigeria",
+        "destination": "London, United Kingdom",
+        "shipmentType": "International Cargo",
+        "status": "In Transit",
+        "estimatedDelivery": "December 05, 2026",
+        "activities": [
+            {
+                "date": "November 20, 2026",
+                "time": "09:30 AM",
+                "location": "Lagos, Nigeria",
+                "status": "Shipment Registered",
+                "description": "Shipment information has been received and registered."
+            },
+            {
+                "date": "November 21, 2026",
+                "time": "02:15 PM",
+                "location": "Lagos, Nigeria",
+                "status": "Picked Up",
+                "description": "The shipment has been picked up from the sender."
+            },
+            {
+                "date": "November 22, 2026",
+                "time": "11:45 AM",
+                "location": "Lagos International Airport",
+                "status": "In Transit",
+                "description": "Shipment has departed the facility and is on its way to the destination."
+            }
+        ]
+    },
+    "GLX-2026-90633": {
+        "trackingID": "GLX-2026-90633",
+        "sender": "Victor Chika",
+        "receiver": "Promise Tobechukwu",
+        "origin": "UK",
+        "destination": "Texas United States",
+        "shipmentType": "Air Freight",
+        "status": "Shipment Registered",
+        "estimatedDelivery": "November 13, 2026",
+        "activities": []
+    }
+};

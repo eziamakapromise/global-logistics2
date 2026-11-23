@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Global Logistics</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="js/shipments.js" defer></script>
+    <script src="js/admin.js" defer></script>
+</head>
+
+<body class="admin-page">
+
+    <!-- LOGIN SCREEN -->
+
+    <section class="admin-login-screen" id="loginScreen">
+
+        <div class="admin-login-card">
+
+            <img src="images/global-logo.png" alt="Global Logistics">
+
+            <span class="admin-eyebrow">SECURE ADMINISTRATION</span>
+
+            <h1>Welcome Back</h1>
+            <p>Sign in to manage your shipments.</p>
+
+            <form id="loginForm">
+
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+
+                <p class="admin-login-error" id="loginError"></p>
+
+                <button type="submit" class="admin-primary-button">
+                    Sign In to Dashboard →
+                </button>
+
+            </form>
+
+            <a href="index.html" class="admin-back-link">← Back to website</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <div class="admin-layout" id="adminDashboard" hidden>
+
+        <!-- SIDEBAR -->
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-sidebar-logo">
+                <img src="images/global-logo.png" alt="Global Logistics">
+            </div>
+
+            <div class="admin-sidebar-label">MAIN MENU</div>
+
+            <button class="admin-nav-item active" data-section="overview">
+                <span>▦</span> Overview
+            </button>
+
+            <button class="admin-nav-item" data-section="create">
+                <span>＋</span> Create Shipment
+            </button>
+
+            <button class="admin-nav-item" data-section="manage">
+                <span>▤</span> Manage Shipments
+            </button>
+
+            <button class="admin-nav-item" data-section="export">
+                <span>⇧</span> Export Data
+            </button>
+
+            <div class="admin-sidebar-bottom">
+                <a href="index.html">← Visit Website</a>
+                <button id="logoutButton">↪ Sign Out</button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+                <div>
+                    <span class="admin-eyebrow">GLOBAL LOGISTICS</span>
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                </div>
+
+                <div class="admin-user">
+                    <div class="admin-avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>System Manager</small>
+                    </div>
+                </div>
+            </header>
+
+
+            <!-- OVERVIEW -->
+
+            <section class="admin-section" id="section-overview">
+
+                <div class="admin-welcome">
+                    <div>
+                        <h2>Welcome to your dashboard</h2>
+                        <p>Manage your shipments and tracking activities.</p>
+                    </div>
+
+                    <button class="admin-primary-button" data-open="create">
+                        + New Shipment
+                    </button>
+                </div>
+
+
+                <div class="admin-stat-grid">
+
+                    <div class="admin-stat-card">
+                        <span>Total Shipments</span>
+                        <strong id="totalCount">0</strong>
+                        <small>All registered shipments</small>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <span>In Transit</span>
+                        <strong id="transitCount">0</strong>
+                        <small>Currently on the move</small>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <span>Delivered</span>
+                        <strong id="deliveredCount">0</strong>
+                        <small>Successfully delivered</small>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <span>Pending</span>
+                        <strong id="pendingCount">0</strong>
+                        <small>Awaiting processing</small>
+                    </div>
+
+                </div>
+
+
+                <div class="admin-panel">
+
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2>Recent Shipments</h2>
+                            <p>Your latest shipment records.</p>
+                        </div>
+
+                        <button class="admin-text-button" data-open="manage">
+                            View All →
+                        </button>
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Tracking ID</th>
+                                    <th>Receiver</th>
+                                    <th>Destination</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentShipments"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CREATE / EDIT SHIPMENT -->
+
+            <section class="admin-section" id="section-create" hidden>
+
+                <div class="admin-panel">
+
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2 id="formHeading">Create New Shipment</h2>
+                            <p>Enter the shipment details below.</p>
+                        </div>
+                    </div>
+
+                    <form id="shipmentForm">
+
+                        <div class="admin-form-grid">
+
+                            <div class="admin-field">
+                                <label>Tracking ID</label>
+
+                                <div class="admin-id-input">
+                                    <input type="text" id="shipmentID" required placeholder="GLX-2026-12345">
+                                    <button type="button" id="generateID">Generate ID</button>
+                                </div>
+                            </div>
+
+                            <div class="admin-field">
+                                <label>Shipment Type</label>
+                                <select id="shipmentType" required>
+                                    <option value="International Cargo">International Cargo</option>
+                                    <option value="Air Freight">Air Freight</option>
+                                    <option value="Sea Freight">Sea Freight</option>
+                                    <option value="Land Transport">Land Transport</option>
+                                    <option value="Package Delivery">Package Delivery</option>
+                                    <option value="Standard Shipment">Standard Shipment</option>
+                                </select>
+                            </div>
+
+                            <div class="admin-field">
+                                <label>Sender Name</label>
+                                <input type="text" id="sender" required placeholder="Enter sender name">
+                            </div>
+
+                            <div class="admin-field">
+                                <label>Receiver Name</label>
+                                <input type="text" id="receiver" required placeholder="Enter receiver name">
+                            </div>
+
+                            <div class="admin-field">
+                                <label>Origin</label>
+                                <input type="text" id="origin" required placeholder="e.g. Lagos, Nigeria">
+                            </div>
+
+                            <div class="admin-field">
+                                <label>Destination</label>
+                                <input type="text" id="destination" required placeholder="e.g. London, United Kingdom">
+                            </div>
+
+                            <div class="admin-field">
+                                <label>Current Shipment Status</label>
+                                <select id="shipmentStatus" required>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Shipment Registered">Shipment Registered</option>
+                                    <option value="Picked Up">Picked Up</option>
+                                    <option value="In Transit">In Transit</option>
+                                    <option value="Arrived at Destination">Arrived at Destination</option>
+                                    <option value="Customs Clearance">Customs Clearance</option>
+                                    <option value="Out for Delivery">Out for Delivery</option>
+                                    <option value="Delivered">Delivered</option>
+                                </select>
+                            </div>
+
+                            <div class="admin-field">
+                                <label>Estimated Delivery</label>
+                                <input type="date" id="deliveryDate" required>
+                            </div>
+
+                        </div>
+
+
+                        <!-- ACTIVITIES -->
+
+                        <div class="admin-activity-editor">
+
+                            <div class="admin-panel-heading">
+                                <div>
+                                    <h2>Shipment Activities</h2>
+                                    <p>Add tracking updates that customers will see.</p>
+                                </div>
+                            </div>
+
+                            <div id="activityList" class="admin-activity-list"></div>
+
+                            <div class="admin-activity-form">
+
+                                <h3>Add New Activity</h3>
+
+                                <div class="admin-form-grid">
+
+                                    <div class="admin-field">
+                                        <label>Activity Status</label>
+                                        <select id="activityStatus">
+                                            <option value="Shipment Registered">Shipment Registered</option>
+                                            <option value="Picked Up">Picked Up</option>
+                                            <option value="In Transit">In Transit</option>
+                                            <option value="Arrived at Destination">Arrived at Destination</option>
+                                            <option value="Customs Clearance">Customs Clearance</option>
+                                            <option value="Out for Delivery">Out for Delivery</option>
+                                            <option value="Delivered">Delivered</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="admin-field">
+                                        <label>Activity Date</label>
+                                        <input type="date" id="activityDate">
+                                    </div>
+
+                                    <div class="admin-field">
+                                        <label>Activity Time</label>
+                                        <input type="time" id="activityTime">
+                                    </div>
+
+                                    <div class="admin-field">
+                                        <label>Location</label>
+                                        <input type="text" id="activityLocation" placeholder="Enter current location">
+                                    </div>
+
+                                    <div class="admin-field full-field">
+                                        <label>Description</label>
+                                        <textarea id="activityDescription" rows="3" placeholder="Describe this shipment update"></textarea>
+                                    </div>
+
+                                </div>
+
+                                <button type="button" class="admin-secondary-button" id="addActivity">
+                                    + Add Activity
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="admin-form-actions">
+                            <button type="button" class="admin-secondary-button" id="resetForm">
+                                Clear Form
+                            </button>
+
+                            <button type="submit" class="admin-primary-button">
+                                Save Shipment
+                            </button>
+                        </div>
+
+                        <p id="saveMessage" class="admin-save-message"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- MANAGE SHIPMENTS -->
+
+            <section class="admin-section" id="section-manage" hidden>
+
+                <div class="admin-panel">
+
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2>Manage Shipments</h2>
+                            <p>View and edit your existing shipment records.</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Tracking ID</th>
+                                    <th>Sender</th>
+                                    <th>Receiver</th>
+                                    <th>Destination</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="allShipments"></tbody>
+                        </table>
+                    </div>
+
+                    <p class="admin-empty-message" id="emptyShipments" hidden>
+                        No shipments have been created yet.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- EXPORT DATA -->
+
+            <section class="admin-section" id="section-export" hidden>
+
+                <div class="admin-panel">
+
+                    <h2>Export Shipment Data</h2>
+
+                    <p class="admin-export-description">
+                        Generate a complete updated shipments.js file
+                        containing your current shipment records.
+                    </p>
+
+                    <button class="admin-primary-button" id="generateExport">
+                        Generate Updated JavaScript
+                    </button>
+
+                    <textarea id="exportOutput" class="admin-export-output"
+                        rows="18" readonly
+                        placeholder="Your updated shipments.js code will appear here..."></textarea>
+
+                    <button class="admin-secondary-button" id="copyExport">
+                        Copy JavaScript Code
+                    </button>
+
+                    <p id="exportMessage" class="admin-save-message"></p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

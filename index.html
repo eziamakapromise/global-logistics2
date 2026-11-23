@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Global Logistics | Worldwide Shipping & Delivery</title>
+
+    <meta name="description" content="Global Logistics provides reliable worldwide shipping, air freight, sea freight and package delivery. Track your shipment online.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="home-page">
+
+    <!-- HEADER -->
+
+    <header class="home-header">
+
+        <div class="home-nav">
+
+            <a href="index.html" class="home-logo">
+                <img src="images/global-logo.png" alt="Global Logistics">
+            </a>
+
+            <nav class="home-navigation">
+                <a href="index.html" class="selected">Home</a>
+                <a href="tracking.html">Track Shipment</a>
+                <a href="#services">Services</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <a href="#track-shipment" class="nav-track-button">
+                <span>▣</span> Track Now
+            </a>
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                onclick="
+                    const menu = document.getElementById('mobileNavigation');
+                    menu.classList.toggle('open');
+                    this.setAttribute('aria-expanded', menu.classList.contains('open'));
+                "
+            >
+                ☰
+            </button>
+
+        </div>
+
+        <!-- MOBILE NAVIGATION -->
+
+        <nav class="mobile-navigation" id="mobileNavigation">
+            <a href="index.html">Home</a>
+            <a href="tracking.html">Track Shipment</a>
+            <a href="#services">Services</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="home-hero">
+
+            <div class="hero-background-overlay"></div>
+
+            <div class="home-hero-container">
+
+                <div class="home-hero-content">
+
+                    <div class="hero-eyebrow">
+                        <span>GLOBAL LOGISTICS</span>
+                        <i></i>
+                    </div>
+
+                    <h1>
+                        Reliable Worldwide
+                        <span>Shipping & Delivery</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Fast, secure and transparent logistics solutions
+                        for individuals and businesses across the globe.
+                    </p>
+
+
+                    <!-- TRACKING FORM -->
+
+                    <div class="home-tracking-box" id="track-shipment">
+
+                        <h2>
+                            <span class="tracking-box-icon">◇</span>
+                            Track Your Shipment
+                        </h2>
+
+                        <form class="tracking-form" id="trackingForm">
+
+                            <div class="input-wrapper">
+
+                                <span class="input-icon">⌕</span>
+
+                                <input
+                                    type="text"
+                                    id="trackingInput"
+                                    placeholder="Enter your tracking number (e.g. GLX-2026-83921)"
+                                    autocomplete="off"
+                                    required
+                                >
+
+                            </div>
+
+                            <button type="submit" class="track-button">
+                                Track Shipment <span>→</span>
+                            </button>
+
+                        </form>
+
+                        <p class="form-error" id="formError"></p>
+
+                        <div class="tracking-assurance">
+                            <span>✓ Real-time Tracking</span>
+                            <span>✓ Secure & Reliable</span>
+                            <span>✓ Global Coverage</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRUST HIGHLIGHTS -->
+
+        <section class="trust-section" id="about">
+
+            <div class="trust-container">
+
+                <div class="trust-item">
+                    <div class="trust-icon blue-icon">♢</div>
+                    <div>
+                        <h3>Secure Shipping</h3>
+                        <p>Your cargo is in safe hands.</p>
+                    </div>
+                </div>
+
+                <div class="trust-item">
+                    <div class="trust-icon orange-icon">ϟ</div>
+                    <div>
+                        <h3>Fast Delivery</h3>
+                        <p>On-time, every time.</p>
+                    </div>
+                </div>
+
+                <div class="trust-item">
+                    <div class="trust-icon blue-icon">◎</div>
+                    <div>
+                        <h3>Global Coverage</h3>
+                        <p>Shipping across the globe.</p>
+                    </div>
+                </div>
+
+                <div class="trust-item">
+                    <div class="trust-icon orange-icon">☏</div>
+                    <div>
+                        <h3>24/7 Support</h3>
+                        <p>We're here to help.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOGISTICS SERVICES -->
+
+        <section class="services-section" id="services">
+
+            <div class="services-container">
+
+                <div class="section-heading">
+                    <span>WHAT WE DO</span>
+                    <h2>Our Logistics Services</h2>
+                    <div class="heading-line"></div>
+                    <p>
+                        End-to-end shipping and delivery solutions
+                        tailored to your needs.
+                    </p>
+                </div>
+
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+                        <div class="service-image air-image"></div>
+
+                        <div class="service-content">
+                            <div class="service-icon">✈</div>
+
+                            <div>
+                                <h3>Air Freight</h3>
+                                <p>Fast and reliable air cargo worldwide.</p>
+                            </div>
+
+                            <span class="service-arrow">→</span>
+                        </div>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-image sea-image"></div>
+
+                        <div class="service-content">
+                            <div class="service-icon">🚢</div>
+
+                            <div>
+                                <h3>Sea Freight</h3>
+                                <p>Cost-effective shipping for large cargo.</p>
+                            </div>
+
+                            <span class="service-arrow">→</span>
+                        </div>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-image land-image"></div>
+
+                        <div class="service-content">
+                            <div class="service-icon">🚚</div>
+
+                            <div>
+                                <h3>Land Transport</h3>
+                                <p>Safe and timely delivery across regions.</p>
+                            </div>
+
+                            <span class="service-arrow">→</span>
+                        </div>
+                    </article>
+
+
+                    <article class="service-card">
+                        <div class="service-image package-image"></div>
+
+                        <div class="service-content">
+                            <div class="service-icon">◇</div>
+
+                            <div>
+                                <h3>Package Delivery</h3>
+                                <p>Door-to-door delivery for personal and business needs.</p>
+                            </div>
+
+                            <span class="service-arrow">→</span>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about-section">
+
+            <div class="about-container">
+
+                <div class="about-content">
+
+                    <span class="about-label">ABOUT GLOBAL LOGISTICS</span>
+
+                    <h2>
+                        Connecting Businesses
+                        <span>Across the World.</span>
+                    </h2>
+
+                    <p>
+                        We are committed to providing dependable shipping
+                        and logistics solutions that help individuals and
+                        businesses move their goods with confidence.
+                    </p>
+
+                    <p>
+                        From international freight to local deliveries,
+                        our focus is on secure handling, clear communication
+                        and reliable shipment updates.
+                    </p>
+
+                    <a href="#contact" class="about-button">
+                        Get In Touch <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="about-visual">
+                    <div class="about-visual-inner">
+                        <div class="about-globe">🌍</div>
+                        <h3>Moving Your World Forward</h3>
+                        <p>Reliable logistics. Worldwide connections.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="home-footer" id="contact">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html">
+                    <img src="images/global-logo.png" alt="Global Logistics">
+                </a>
+
+                <p>
+                    Reliable shipping and delivery solutions
+                    connecting businesses and people worldwide.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="tracking.html">Track Shipment</a>
+                <a href="#services">Our Services</a>
+                <a href="#about">About Us</a>
+            </div>
+
+
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <a href="#services">Air Freight</a>
+                <a href="#services">Sea Freight</a>
+                <a href="#services">Land Transport</a>
+                <a href="#services">Package Delivery</a>
+            </div>
+
+
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>✉ support@globallogistics.com</p>
+                <p>☎ +1 (555) 123-4567</p>
+                <p>🌍 Worldwide Shipping Services</p>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Global Logistics. All rights reserved.
+            </p>
+
+            <a href="tracking.html">Track Your Shipment →</a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
