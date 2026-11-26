@@ -39,13 +39,13 @@ const shipments = {
     },
     "GLX-2026-90633": {
         "trackingID": "GLX-2026-90633",
-        "sender": "Victor Chika",
-        "receiver": "Promise Tobechukwu",
-        "origin": "UK",
-        "destination": "Texas United States",
-        "shipmentType": "Air Freight",
+        "sender": "TOP-Andy",
+        "receiver": "Alexander Murphy",
+        "origin": "China",
+        "destination": "7 Pendleton Green, L26 1UX, United Kingdom",
+        "shipmentType": "International Cargo",
         "status": "Shipment Registered",
-        "estimatedDelivery": "November 13, 2026",
+        "estimatedDelivery": "December 06, 2026",
         "activities": []
     }
 };
