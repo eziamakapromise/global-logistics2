@@ -37,8 +37,8 @@ const shipments = {
             }
         ]
     },
-    "GLX-2026-90633": {
-        "trackingID": "GLX-2026-90633",
+    "GLX-2026-48217": {
+        "trackingID": "GLX-2026-48217",
         "sender": "TOP-Andy",
         "receiver": "Alexander Murphy",
         "origin": "China",
