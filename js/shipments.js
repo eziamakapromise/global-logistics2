@@ -37,15 +37,23 @@ const shipments = {
             }
         ]
     },
-    "GLX-2026-48217": {
-        "trackingID": "GLX-2026-48217",
-        "sender": "TOP-Andy",
-        "receiver": "Alexander Murphy",
-        "origin": "China",
-        "destination": "7 Pendleton Green, L26 1UX, United Kingdom",
-        "shipmentType": "International Cargo",
-        "status": "Shipment Registered",
-        "estimatedDelivery": "December 06, 2026",
-        "activities": []
-    }
+"GLX-2026-48217": {
+    "trackingID": "GLX-2026-48217",
+    "sender": "TOP-Andy",
+    "receiver": "Alexander Murphy",
+    "origin": "China",
+    "destination": "7 Pendleton Green, L26 1UX, United Kingdom",
+    "shipmentType": "International Cargo",
+    "status": "In Transit",
+    "estimatedDelivery": "December 06, 2026",
+    "activities": [
+        {
+            "date": "November 30, 2026",
+            "time": "09:00 AM",
+            "location": "China",
+            "status": "In Transit",
+            "description": "The shipment has departed the origin facility in China and is now in transit to the United Kingdom."
+        }
+    ]
+}
 };
