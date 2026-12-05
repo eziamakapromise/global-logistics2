@@ -6,7 +6,6 @@ MAIN JAVASCRIPT
 ================================================
 */
 
-
 // ==============================================
 // 1. SAFE TEXT DISPLAY
 // ==============================================
@@ -79,6 +78,7 @@ if (trackingNumber) {
         "Shipment Registered",
         "Picked Up",
         "In Transit",
+        "Customs Clearance",
         "Arrived at Destination",
         "Out for Delivery",
         "Delivered"
@@ -91,7 +91,9 @@ if (trackingNumber) {
 
     function getStageIndex(status) {
 
-        const normalized = String(status || "").toLowerCase().trim();
+        const normalized = String(status || "")
+            .toLowerCase()
+            .trim();
 
         if (normalized === "pending") return -1;
 
@@ -102,37 +104,61 @@ if (trackingNumber) {
 
         if (normalized === "picked up") return 1;
 
+        if (normalized === "in transit") return 2;
+
         if (
-            normalized === "in transit" ||
-            normalized === "customs clearance"
-        ) return 2;
+            normalized === "customs clearance" ||
+            normalized === "arrived at customs" ||
+            normalized === "arrived at customs - pending clearance" ||
+            normalized === "arrived at customs – pending clearance"
+        ) return 3;
 
         if (
             normalized === "arrived" ||
             normalized === "arrived at destination"
-        ) return 3;
+        ) return 4;
 
-        if (normalized === "out for delivery") return 4;
+        if (normalized === "out for delivery") return 5;
 
-        if (normalized === "delivered") return 5;
+        if (normalized === "delivered") return 6;
 
         return -1;
     }
 
 
-    // ==========================================
+    // ==============================================
     // 6. STATUS DESCRIPTIONS
-    // ==========================================
+    // ==============================================
 
     const statusMessages = {
         "Pending": "Your shipment is awaiting processing.",
-        "Shipment Registered": "Your shipment has been registered.",
-        "Picked Up": "Your shipment has been collected.",
-        "In Transit": "Your shipment is on its way to the destination.",
-        "Arrived at Destination": "Your shipment has arrived at its destination.",
-        "Customs Clearance": "Your shipment is undergoing customs clearance.",
-        "Out for Delivery": "Your shipment is on its way to the receiver.",
-        "Delivered": "Your shipment has been successfully delivered."
+
+        "Shipment Registered":
+            "Your shipment has been registered.",
+
+        "Picked Up":
+            "Your shipment has been collected.",
+
+        "In Transit":
+            "Your shipment is on its way to the destination.",
+
+        "Customs Clearance":
+            "Your shipment has arrived at the destination country's customs facility and is awaiting inspection and clearance before onward delivery.",
+
+        "Arrived at Customs – Pending Clearance":
+            "Your shipment has arrived at the destination country's customs facility and is awaiting inspection and clearance before onward delivery.",
+
+        "Arrived at Customs - Pending Clearance":
+            "Your shipment has arrived at the destination country's customs facility and is awaiting inspection and clearance before onward delivery.",
+
+        "Arrived at Destination":
+            "Your shipment has arrived at its destination.",
+
+        "Out for Delivery":
+            "Your shipment is on its way to the receiver.",
+
+        "Delivered":
+            "Your shipment has been successfully delivered."
     };
 
 
@@ -174,6 +200,7 @@ if (trackingNumber) {
             if (index < currentStage) {
 
                 step.classList.add("completed");
+
                 circle.textContent = "✓";
 
             } else if (index === currentStage) {
@@ -182,8 +209,9 @@ if (trackingNumber) {
 
                 circle.textContent =
                     index === 2 ? "✈" :
-                    index === 4 ? "🚚" :
-                    index === 5 ? "✓" : "●";
+                    index === 3 ? "⚠" :
+                    index === 5 ? "🚚" :
+                    index === 6 ? "✓" : "●";
 
             } else {
 
@@ -199,7 +227,7 @@ if (trackingNumber) {
             );
 
             dateElement.textContent = matchingActivity
-                ? matchingActivity.date
+                ? activityDateText(matchingActivity)
                 : index === currentStage
                     ? "Current"
                     : "Pending";
@@ -216,7 +244,7 @@ if (trackingNumber) {
             progressFill.style.width =
                 currentStage < 0
                     ? "0%"
-                    : (currentStage / 5 * 100) + "%";
+                    : (currentStage / 6 * 100) + "%";
 
         }
 
@@ -224,7 +252,16 @@ if (trackingNumber) {
 
 
     // ==========================================
-    // 9. DISPLAY SHIPMENT ACTIVITIES
+    // 9. ACTIVITY DATE DISPLAY
+    // ==========================================
+
+    function activityDateText(activity) {
+        return activity.date || "Updated";
+    }
+
+
+    // ==========================================
+    // 10. DISPLAY SHIPMENT ACTIVITIES
     // ==========================================
 
     function displayActivities(shipment) {
@@ -239,6 +276,9 @@ if (trackingNumber) {
 
             const isLatest = index === activities.length - 1;
 
+            const isCustoms =
+                getStageIndex(activity.status) === 3;
+
             const activityElement = document.createElement("div");
 
             activityElement.className = "premium-activity";
@@ -249,11 +289,17 @@ if (trackingNumber) {
                 activityElement.classList.add("completed");
             }
 
+            if (isCustoms) {
+                activityElement.classList.add("customs-status");
+            }
+
             const dot = document.createElement("div");
 
             dot.className = "premium-activity-dot";
 
-            dot.textContent = isLatest ? "✈" : "✓";
+            dot.textContent =
+                isCustoms ? "⚠" :
+                isLatest ? "✈" : "✓";
 
 
             const content = document.createElement("div");
@@ -302,7 +348,7 @@ if (trackingNumber) {
 
 
     // ==========================================
-    // 10. DISPLAY SHIPMENT INFORMATION
+    // 11. DISPLAY SHIPMENT INFORMATION
     // ==========================================
 
     function showShipment(shipment) {
@@ -321,21 +367,41 @@ if (trackingNumber) {
 
         const status = shipment.status;
 
-        document.getElementById("currentStatus").textContent =
-            status;
+        const currentStatusElement =
+            document.getElementById("currentStatus");
+
+        const infoStatusElement =
+            document.getElementById("infoStatus");
+
+        currentStatusElement.textContent = status;
+
+        infoStatusElement.textContent = status;
 
         document.getElementById("statusMessage").textContent =
             statusMessages[status] ||
             "Your shipment status has been updated.";
 
 
+        // Apply red customs status styling
+
+        const isCustoms =
+            getStageIndex(status) === 3;
+
+        currentStatusElement.classList.toggle(
+            "customs-status",
+            isCustoms
+        );
+
+        infoStatusElement.classList.toggle(
+            "customs-status",
+            isCustoms
+        );
+
+
         // Shipment details
 
         document.getElementById("infoTrackingID").textContent =
             shipment.trackingID;
-
-        document.getElementById("infoStatus").textContent =
-            status;
 
         document.getElementById("senderName").textContent =
             shipment.sender;
@@ -354,7 +420,6 @@ if (trackingNumber) {
 
 
         // ESTIMATED DELIVERY
-        // Update the correct banner element
 
         document.getElementById("estimatedDeliveryBanner").textContent =
             shipment.estimatedDelivery || "To be confirmed";
@@ -373,7 +438,7 @@ if (trackingNumber) {
 
 
     // ==========================================
-    // 11. FIND SHIPMENT USING TRACKING ID
+    // 12. FIND SHIPMENT USING TRACKING ID
     // ==========================================
 
     if (

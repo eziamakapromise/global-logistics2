@@ -2874,3 +2874,25 @@ a {
     }
 
 }
+/* Customs Clearance - Red Status */
+.customs-status {
+    background-color: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fca5a5 !important;
+}
+
+/* ==========================================
+   CUSTOMS CLEARANCE RED STATUS
+========================================== */
+
+.customs-status {
+    background-color: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #f87171 !important;
+}
+
+.customs-status h3,
+.customs-status p,
+.customs-status span {
+    color: #b91c1c !important;
+}

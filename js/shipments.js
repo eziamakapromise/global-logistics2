@@ -44,7 +44,7 @@ const shipments = {
     "origin": "China",
     "destination": "7 Pendleton Green, L26 1UX, United Kingdom",
     "shipmentType": "International Cargo",
-    "status": "In Transit",
+    "status": "Arrived at Customs – Pending Clearance",
     "estimatedDelivery": "December 06, 2026",
     "activities": [
         {
@@ -53,7 +53,14 @@ const shipments = {
             "location": "China",
             "status": "In Transit",
             "description": "The shipment has departed the origin facility in China and is now in transit to the United Kingdom."
+        },
+        {
+            "date": "December 05, 2026",
+            "time": "09:00 AM",
+            "location": "United Kingdom Customs Facility",
+            "status": "Arrived at Customs – Pending Clearance",
+            "description": "Your shipment has arrived at the destination country’s customs facility and is awaiting inspection and clearance before onward delivery."
         }
     ]
-}
+},
 };
