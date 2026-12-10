@@ -55,11 +55,11 @@ const shipments = {
             "description": "The shipment has departed the origin facility in China and is now in transit to the United Kingdom."
         },
         {
-            "date": "December 05, 2026",
-            "time": "09:00 AM",
+            "date": "December 10, 2026",
+            "time": "13:00 PM",
             "location": "United Kingdom Customs Facility",
-            "status": "Arrived at Customs – Pending Clearance",
-            "description": "Your shipment has arrived at the destination country’s customs facility and is awaiting inspection and clearance before onward delivery."
+            "status": "SHIPMENT SUSPENDED – Pending Clearance Check Email to Contact Custom Officials",
+            "description": "Your shipment has arrived at the destination country’s but held at customs facility and is awaiting for you to clear the goods before onward delivery."
         }
     ]
 },
