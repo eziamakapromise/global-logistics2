@@ -44,8 +44,8 @@ const shipments = {
     "origin": "China",
     "destination": "7 Pendleton Green, L26 1UX, United Kingdom",
     "shipmentType": "International Cargo",
-    "status": "Arrived at Customs – Pending Clearance",
-    "estimatedDelivery": "December 06, 2026",
+    "status": "SHIPMENT SUSPENED AT CUSTOMS – Pending Clearance Check Email to Contact Custom Officials",
+    "estimatedDelivery": "December 14, 2026",
     "activities": [
         {
             "date": "November 30, 2026",
