@@ -392,6 +392,12 @@ if (trackingNumber) {
             isCustoms
         );
 
+        if (status.toLowerCase().includes("suspended")) {
+    currentStatusElement.classList.add("suspended-status");
+} else {
+    currentStatusElement.classList.remove("suspended-status");
+}
+
         infoStatusElement.classList.toggle(
             "customs-status",
             isCustoms
