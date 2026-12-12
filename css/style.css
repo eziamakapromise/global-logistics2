@@ -2905,3 +2905,23 @@ a {
     border: 1px solid #ef4444 !important;
     font-weight: bold !important;
 }
+
+/* SUSPENDED SHIPMENT - RED HIGHLIGHT */
+
+.suspended-status {
+    color: #dc2626 !important;
+    background: #fee2e2 !important;
+    border: 1px solid #ef4444 !important;
+    font-weight: bold !important;
+}
+
+.suspended-status * {
+    color: #dc2626 !important;
+}
+
+/* Red estimated delivery */
+.suspended-text {
+    color: #dc2626 !important;
+    font-weight: bold !important;
+}
+
