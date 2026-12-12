@@ -2896,3 +2896,12 @@ a {
 .customs-status span {
     color: #b91c1c !important;
 }
+
+/* SUSPENDED SHIPMENT - RED ALERT */
+
+.suspended-status {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #ef4444 !important;
+    font-weight: bold !important;
+}
