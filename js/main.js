@@ -310,7 +310,9 @@ if (trackingNumber) {
             const heading = document.createElement("h3");
 
             heading.textContent = activity.status;
-
+if (activity.status.toLowerCase().includes("suspended")) {
+    activityElement.classList.add("suspended-status");
+}
 
             const meta = document.createElement("div");
 
