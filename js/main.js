@@ -366,6 +366,13 @@ if (trackingNumber) {
         // Current status
 
         const status = shipment.status;
+        const isSuspended = status.toLowerCase().includes("suspended");
+
+document.getElementById("currentStatus").classList.toggle("suspended-status", isSuspended);
+
+document.getElementById("infoStatus").classList.toggle("suspended-status", isSuspended);
+
+document.getElementById("estimatedDeliveryBanner").classList.toggle("suspended-text", isSuspended);
 
         const currentStatusElement =
             document.getElementById("currentStatus");
