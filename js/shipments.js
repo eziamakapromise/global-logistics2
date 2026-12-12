@@ -44,8 +44,8 @@ const shipments = {
     "origin": "China",
     "destination": "7 Pendleton Green, L26 1UX, United Kingdom",
     "shipmentType": "International Cargo",
-    "status": "SHIPMENT SUSPENED AT CUSTOMS – Pending Clearance Check Email to Contact Custom Officials",
-    "estimatedDelivery": "December 14, 2026",
+    "status": "SHIPMENT SUSPENED AT CUSTOMS - Pending Clearance ",
+    "estimatedDelivery": "SUSPENDED",
     "activities": [
         {
             "date": "November 30, 2026",
@@ -58,7 +58,7 @@ const shipments = {
             "date": "December 10, 2026",
             "time": "13:00 PM",
             "location": "United Kingdom Customs Facility",
-            "status": "SHIPMENT SUSPENDED – Pending Clearance Check Email to Contact Custom Officials",
+            "status": "SHIPMENT SUSPENDED – Pending Clearance",
             "description": "Your shipment has arrived at the destination country’s but held at customs facility and is awaiting for you to clear the goods before onward delivery."
         }
     ]
